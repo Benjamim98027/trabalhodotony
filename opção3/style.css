@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root {
+    --fundo: #e9eef3;
+    --superficie: #ffffff;
+    --tinta: #14213d;
+    --suave: #5b6b82;
+    --borda: #c9d3df;
+    --azul: #2f5bff;
+    --azul-escuro: #1f3fc4;
+    --papel: #fffdf6;
+    --raio: 10px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 56px 20px;
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ---------- Formulário ---------- */
+
+#pedido {
+    width: 100%;
+    max-width: 440px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 32px;
+    box-shadow: 0 1px 0 var(--borda), 0 18px 40px -24px rgba(20, 33, 61, 0.35);
+}
+
+#pedido form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#pedido label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--suave);
+    margin-top: 12px;
+}
+
+#pedido label:first-of-type {
+    margin-top: 0;
+}
+
+#pedido input,
+#pedido select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--tinta);
+    background: var(--fundo);
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+#pedido input::placeholder {
+    color: var(--suave);
+}
+
+#pedido input:hover,
+#pedido select:hover {
+    border-color: var(--borda);
+}
+
+#pedido input:focus-visible,
+#pedido select:focus-visible {
+    outline: none;
+    background: var(--superficie);
+    border-color: var(--azul);
+    box-shadow: 0 0 0 4px rgba(47, 91, 255, 0.15);
+}
+
+#total {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 500;
+}
+
+/* tira as setinhas do input number */
+#total::-webkit-outer-spin-button,
+#total::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+#total {
+    -moz-appearance: textfield;
+}
+
+#pedido button {
+    margin-top: 20px;
+    padding: 14px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--azul);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+}
+
+#pedido button:hover {
+    background: var(--azul-escuro);
+}
+
+#pedido button:active {
+    transform: translateY(1px);
+}
+
+#pedido button:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+/* ---------- Resultado (formato de nota/recibo) ---------- */
+
+#resultado {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 32px 32px;
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio) var(--raio) 0 0;
+    font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.85rem;
+    animation: nota-entra 0.45s ease-out both;
+}
+
+/* borda serrilhada embaixo, igual papel rasgado */
+#resultado::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: -9px;
+    height: 10px;
+    background:
+        linear-gradient(135deg, var(--papel) 5px, transparent 0) 0 0 / 14px 10px,
+        linear-gradient(225deg, var(--papel) 5px, transparent 0) 0 0 / 14px 10px;
+    background-repeat: repeat-x;
+}
+
+#resultado p {
+    margin: 0;
+    padding: 10px 0;
+    color: var(--suave);
+    border-bottom: 1px dashed var(--borda);
+}
+
+#resultado p:last-child {
+    margin-top: 6px;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 1rem;
+    color: var(--tinta);
+}
+
+#resultado strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    color: var(--azul);
+}
+
+@keyframes nota-entra {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Mobile e acessibilidade ---------- */
+
+@media (max-width: 480px) {
+    body {
+        padding: 28px 14px;
+    }
+
+    #pedido,
+    #resultado {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
